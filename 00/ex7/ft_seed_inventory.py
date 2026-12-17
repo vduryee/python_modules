@@ -9,4 +9,7 @@ def ft_seed_inventory(seed_type: str, quantity: int, unit: str) -> None:
         print("Unknown type")
         return
 
-    print(f"{str} seeds: {int} {unit} {unit_type}")
+    if (seed_type != "lettuce"):
+        print(f"{seed_type.capitalize()} seeds: {quantity} {unit} {unit_type}")
+    else:
+        print(f"{seed_type.capitalize()} seeds: covers {quantity} {unit_type}")
