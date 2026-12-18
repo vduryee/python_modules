@@ -3,9 +3,10 @@ class Plant:
         self.name = name
         self.height = height
         self.date = date
-    
+
     def show(self) -> None:
         print(f"{self.name}: {self.height}cm, {self.date} days old")
+
 
 def ft_plant_factory() -> None:
     plants = [
@@ -20,6 +21,7 @@ def ft_plant_factory() -> None:
     for plant in plants:
         print("Created: ", end="")
         plant.show()
+
 
 if __name__ == "__main__":
     ft_plant_factory()

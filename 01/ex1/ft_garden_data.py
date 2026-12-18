@@ -3,9 +3,10 @@ class Plant:
         self.name = name
         self.size = size
         self.age = age
-    
+
     def show(self) -> None:
         print(f"{self.name}: {self.size}cm, {self.age} days old")
+
 
 def ft_garden_data() -> None:
     rose: Plant = Plant('Rose', 25, 30)
@@ -15,6 +16,7 @@ def ft_garden_data() -> None:
     rose.show()
     sunflower.show()
     cactus.show()
+
 
 if __name__ == "__main__":
     ft_garden_data()
