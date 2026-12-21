@@ -3,6 +3,7 @@ class Plant:
         self.name = name
         self.size = size
         self.date = date
+        self.total_growth = self.size
 
     def grow(self) -> None:
         if self.name == "Rose":
@@ -19,13 +20,15 @@ class Plant:
             self.grow()
             self.date += 1
 
+    def show(self) -> None:
+        print(f"Growth this week: {round(self.size - self.total_growth, 2)}cm")
+
 
 def ft_plant_date() -> None:
     rose: Plant = Plant("Rose", 25.0, 30)
-    total_growth = rose.size
     print("=== Garden Plant Growth ===")
     rose.age()
-    print(f"Growth this week: {round(rose.size - total_growth, 2)}cm")
+    rose.show()
 
 
 if __name__ == "__main__":
