@@ -7,6 +7,12 @@ class Plant:
     def show(self) -> None:
         print(f"{self._name}: {self._height}cm, {self._date} days old")
 
+    def grow(self) -> None:
+        self._height = round(self._height + 2.1, 2)
+
+    def age(self) -> None:
+        self._date += 1
+
 
 class Flower(Plant):
     def __init__(
@@ -35,22 +41,21 @@ class Tree(Plant):
     ) -> None:
         super().__init__(name, height, date)
         self._trunk_diameter = trunk_diameter
-        self._shade = False
+        self._shade_status = False
 
     def produce_shade(self) -> None:
-        print(f"[asking the {self._name.casefold()} to produce shade]")
-        self._shade = True
+        print(
+            f"[asking the {self._name.casefold()} to produce shade]\n"
+            f"Tree {self._name.capitalize()} now produces a shade of "
+            f"{self._height}cm long and "
+            f"{self._trunk_diameter}cm wide."
+        )
+        self._shade_status = True
 
     def show(self) -> None:
         super().show()
         print(f" Trunk diameter: {round(self._trunk_diameter, 2)}cm")
-        if self._shade:
-            print(
-                f"Tree {self._name.capitalize()} now produces a shade of "
-                f"{self._height}cm long and "
-                f"{self._trunk_diameter}cm wide."
-            )
-        else:
+        if not self._shade_status:
             print(f"Tree {self._name.capitalize()} doesn't produce shade yet.")
 
 
@@ -63,14 +68,9 @@ class Vegetable(Plant):
         self._harvest_season = harvest_season
         self._nutritional_value = nutritional_value
 
-    def grow(self, growth_rate: float) -> None:
-        self._height = round(
-            self._height + (growth_rate * self._nutritional_value), 2
-        )
-
-    def age(self, days: int) -> None:
-        self._nutritional_value = days
-        self._date += days
+    def age(self) -> None:
+        super().age()
+        self._nutritional_value += 1
 
     def growth(self) -> None:
         print(
@@ -103,14 +103,14 @@ def ft_plant_types() -> None:
         print("=== Tree")
         tree.show()
         tree.produce_shade()
-        tree.show()
         print()
 
     for vegetable in vegetables:
         print("=== Vegetable")
         vegetable.show()
-        vegetable.age(20)
-        vegetable.grow(2.1)
+        for i in range(20):
+            vegetable.age()
+            vegetable.grow()
         vegetable.growth()
         vegetable.show()
 

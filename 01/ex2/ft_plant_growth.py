@@ -3,7 +3,7 @@ class Plant:
         self.name = name
         self.height = height
         self.date = date
-        self.new_height = self.height
+        self.initial_height = self.height
 
     def grow(self) -> None:
         if self.name == "Rose":
@@ -20,18 +20,16 @@ class Plant:
     def total_growth(self) -> None:
         print(
             f"=== Growth this week: "
-            f"{round(self.height - self.new_height, 2)}cm\n"
+            f"{round(self.height - self.initial_height, 2)}cm\n"
         )
 
 
 def ft_plant_date() -> None:
-    plants = [Plant("Rose".capitalize(), 25.0, 30)]
+    plants = [Plant("Rose", 25.0, 30)]
     print("=== Garden Plant Growth ===")
     for plant in plants:
         plant.show()
-        for i in range(8):
-            if i == 7:
-                break
+        for i in range(7):
             print(f"=== Day {i + 1} ===")
             plant.age()
             plant.grow()

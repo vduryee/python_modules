@@ -27,7 +27,7 @@ class Plant:
             return False
 
     @classmethod
-    def create_unknown(cls) -> Plant:
+    def create_unknown(cls) -> "Plant":
         return cls("Unknown plant", 0.0, 0)
 
     class Stats():
@@ -106,8 +106,7 @@ class Tree(Plant):
 
         def stats_display(self) -> None:
             super().stats_display()
-            if isinstance(Plant, Tree):
-                self.show_shade_count()
+            self.show_shade_count()
 
     def __init__(
         self, name: str, height: float, date: int, trunk_diameter: float
@@ -119,20 +118,19 @@ class Tree(Plant):
     _stats: Stats
 
     def produce_shade(self) -> None:
-        print(f"[asking the {self._name.casefold()} to produce shade]")
+        print(
+            f"[asking the {self._name.casefold()} to produce shade]\n"
+            f"Tree {self._name.capitalize()} now produces a shade of "
+            f"{self._height}cm long and "
+            f"{self._trunk_diameter}cm wide."
+        )
         self._stats.update_shade_count()
         self._shade_status = True
 
     def show(self) -> None:
         super().show()
         print(f" Trunk diameter: {round(self._trunk_diameter, 2)}cm")
-        if self._shade_status:
-            print(
-                f"Tree {self._name.capitalize()} now produces a shade of "
-                f"{self._height}cm long and "
-                f"{self._trunk_diameter}cm wide."
-            )
-        else:
+        if not self._shade_status:
             print(f"Tree {self._name.capitalize()} doesn't produce shade yet.")
 
 
@@ -144,7 +142,7 @@ def ft_garden_analytics() -> None:
     print("=== Garden Statistics ===")
 
     flowers = [Flower("Rose", 15.0, 10, "Red")]
-    seeds = [Seed("Sunflower", 80, 45, "Yellow", 42)]
+    seeds = [Seed("Sunflower", 80.0, 45, "Yellow", 42)]
     trees = [Tree("Oak", 200.0, 365, 5.0)]
     unknowns = [Plant.create_unknown()]
 

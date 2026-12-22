@@ -28,7 +28,7 @@ class Plant:
     def get_height(self) -> float:
         return self._height
 
-    def get_age(self) -> float:
+    def get_age(self) -> int:
         return self._date
 
     def get_name(self) -> str:
@@ -36,7 +36,7 @@ class Plant:
 
 
 def ft_garden_security() -> None:
-    plants = [Plant("Rose", 10.0, 10)]
+    plants = [Plant("Rose", 0, 0)]
     print("=== Garden Security System ===")
     for plant in plants:
         print("Plant created: ", end="")
@@ -51,7 +51,7 @@ def ft_garden_security() -> None:
         plant.set_height(-10.0)
         plant.set_age(-10)
         print(
-            f"\nCurrent state: {plant.get_name()}:"
+            f"\nCurrent state: {plant.get_name()}: "
             f"{plant.get_height()}cm, {plant.get_age()} days old\n"
         )
 
