@@ -21,10 +21,7 @@ class Flower(Plant):
         self._has_bloomed = True
 
     def show(self) -> None:
-        print(
-            f"{self._name.capitalize()}: {self._height}cm, "
-            f"{self._date} days old"
-        )
+        super().show()
         print(f" Color: {self._color.casefold()}")
         if self._has_bloomed:
             print(f" {self._name.capitalize()} is blooming beautifully!")
@@ -45,10 +42,7 @@ class Tree(Plant):
         self._shade = True
 
     def show(self) -> None:
-        print(
-            f"{self._name.capitalize()}: {self._height}cm, "
-            f"{self._date} days old"
-        )
+        super().show()
         print(f" Trunk diameter: {round(self._trunk_diameter, 2)}cm")
         if self._shade:
             print(
@@ -68,37 +62,24 @@ class Vegetable(Plant):
         super().__init__(name, height, date)
         self._harvest_season = harvest_season
         self._nutritional_value = nutritional_value
-        self._has_grown = False
-        self._has_aged = False
 
     def grow(self, growth_rate: float) -> None:
-        if not self._has_grown:
-            self._height = round(
-                self._height + (growth_rate * self._nutritional_value), 2
-            )
-            self._has_grown = True
+        self._height = round(
+            self._height + (growth_rate * self._nutritional_value), 2
+        )
 
     def age(self, days: int) -> None:
-        if not self._has_aged:
-            self._nutritional_value = days
-            self._date += days
-            self._has_aged = True
+        self._nutritional_value = days
+        self._date += days
 
-    def has_grown_and_aged(self) -> bool:
-        if self._has_grown & self._has_aged:
-            print(
-                f"[make {self._name.casefold()} grow and age for "
-                f"{self._nutritional_value} days]"
-            )
-            return True
-        else:
-            return False
+    def growth(self) -> None:
+        print(
+            f"[make {self._name.casefold()} grow and age for "
+            f"{self._nutritional_value} days]"
+        )
 
     def show(self) -> None:
-        print(
-            f"{self._name.capitalize()}: {self._height}cm, "
-            f"{self._date} days old"
-        )
+        super().show()
         print(f" Harvest season: {self._harvest_season.capitalize()}")
         print(f" Nutritional value: {self._nutritional_value}")
 
@@ -130,6 +111,7 @@ def ft_plant_types() -> None:
         vegetable.show()
         vegetable.age(20)
         vegetable.grow(2.1)
+        vegetable.growth()
         vegetable.show()
 
 

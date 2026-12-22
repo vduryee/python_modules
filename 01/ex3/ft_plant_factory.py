@@ -17,10 +17,11 @@ def ft_plant_factory() -> None:
         Plant("Fern", 15.0, 120)
     ]
 
-    print("=== Plant Factory Output ===")
+    print("=== Plant Factory Output ===\n")
     for plant in plants:
         print("Created: ", end="")
         plant.show()
+    print()
 
 
 if __name__ == "__main__":

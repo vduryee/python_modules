@@ -9,17 +9,26 @@ class Plant:
         print(f"{self._name}: {self._height}cm, {self._date} days old")
         self._stats.update_show()
 
+    def grow(self, growth_rate: float) -> None:
+        self._height += growth_rate
+        self._stats.update_grow()
+
+    def age(self, days: int) -> None:
+        self._date += days
+        self._stats.update_age()
+
     @staticmethod
-    def year_old(days: int) -> None:
+    def year_old(days: int) -> bool:
         if days > 365:
             print(f"Is {days} more than a year? -> True")
+            return True
         else:
             print(f"Is {days} more than a year? -> False")
+            return False
 
     @classmethod
     def create_unknown(cls) -> Plant:
-        cls._name = "Unknown plant"
-        return cls(cls._name.capitalize(), 0.0, 0)
+        return cls("Unknown plant", 0.0, 0)
 
     class Stats():
         def __init__(self) -> None:
@@ -36,6 +45,12 @@ class Plant:
         def update_show(self) -> None:
             self._show += 1
 
+        def stats_display(self) -> None:
+            print(
+                f"Stats: {self._grow} grow, {self._age} age,"
+                f" {self._show} show"
+            )
+
 
 class Flower(Plant):
     def __init__(
@@ -44,36 +59,19 @@ class Flower(Plant):
         super().__init__(name, height, date)
         self._color = color
         self._has_bloomed = False
-        self._has_grown = False
-        self._has_aged = False
+        self._stats = self.Stats()
 
     def bloom(self) -> None:
         print(f"[asking the {self._name.casefold()} to grow and bloom]")
         self._has_bloomed = True
 
-    def grow(self, growth_rate: float) -> None:
-        if not self._has_grown:
-            self._height += growth_rate
-            self._has_grown = True
-            self._stats.update_grow()
-
-    def age(self, days: int) -> None:
-        if not self._has_aged:
-            self._date += days
-            self._has_aged = True
-            self._stats.update_age()
-
     def show(self) -> None:
-        print(
-            f"{self._name.capitalize()}: {self._height}cm, "
-            f"{self._date} days old\n"
-            f" Color: {self._color.casefold()}"
-        )
+        super().show()
+        print(f" Color: {self._color.casefold()}")
         if self._has_bloomed:
             print(f" {self._name.capitalize()} is blooming beautifully!")
         else:
             print(f" {self._name.capitalize()} has not bloomed yet.")
-        self._stats.update_show()
 
 
 class Seed(Flower):
@@ -81,31 +79,17 @@ class Seed(Flower):
         self, name: str, height: float, date: int, color: str, seeds: int
     ) -> None:
         super().__init__(name, height, date, color)
-        self._seeds = seeds
+        self._seeds = 0
         self._save_seed_count = seeds
+        self._stats = self.Stats()
 
     def bloom(self) -> None:
-        print(f"[asking the {self._name.casefold()} to grow, age and bloom]")
-        self._has_bloomed = True
-
-    def check_bloom_status(self) -> None:
-        if not self._has_bloomed:
-            self._seeds = 0
-        else:
-            self._seeds = self._save_seed_count
+        super().bloom()
+        self._seeds = self._save_seed_count
 
     def show(self) -> None:
-        print(
-            f"{self._name.capitalize()}: {self._height}cm, "
-            f"{self._date} days old\n"
-            f" Color: {self._color.casefold()}"
-        )
-        if self._has_bloomed:
-            print(f" {self._name.capitalize()} is blooming beautifully!")
-        else:
-            print(f" {self._name.capitalize()} has not bloomed yet.")
+        super().show()
         print(f" Seeds: {self._seeds}")
-        self._stats.update_show()
 
 
 class Tree(Plant):
@@ -120,6 +104,11 @@ class Tree(Plant):
         def show_shade_count(self) -> None:
             print(f"{self._shade} shade")
 
+        def stats_display(self) -> None:
+            super().stats_display()
+            if isinstance(Plant, Tree):
+                self.show_shade_count()
+
     def __init__(
         self, name: str, height: float, date: int, trunk_diameter: float
     ) -> None:
@@ -131,15 +120,11 @@ class Tree(Plant):
 
     def produce_shade(self) -> None:
         print(f"[asking the {self._name.casefold()} to produce shade]")
-        if isinstance(Plant, Tree):
-            self._stats.update_shade_count()
+        self._stats.update_shade_count()
         self._shade_status = True
 
     def show(self) -> None:
-        print(
-            f"{self._name.capitalize()}: {self._height}cm, "
-            f"{self._date} days old"
-        )
+        super().show()
         print(f" Trunk diameter: {round(self._trunk_diameter, 2)}cm")
         if self._shade_status:
             print(
@@ -149,17 +134,10 @@ class Tree(Plant):
             )
         else:
             print(f"Tree {self._name.capitalize()} doesn't produce shade yet.")
-        self._stats.update_show()
 
 
 def show_stats(plant: Plant) -> None:
-    print(
-        f"[statistics for {plant._name.capitalize()}]\n"
-        f"Stats: {plant._stats._grow} grow, {plant._stats._age} age,"
-        f" {plant._stats._show} show"
-    )
-    if isinstance(plant, Tree):
-        plant._stats.show_shade_count()
+    plant._stats.stats_display()
 
 
 def ft_garden_analytics() -> None:
@@ -194,12 +172,10 @@ def ft_garden_analytics() -> None:
 
     print("\n=== Seeds")
     for seed in seeds:
-        seed.check_bloom_status()
         seed.show()
         seed.bloom()
         seed.grow(30)
         seed.age(20)
-        seed.check_bloom_status()
         seed.show()
         show_stats(seed)
 
