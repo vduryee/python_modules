@@ -3,7 +3,7 @@ def pr_green(s: str) -> None: print("\033[92m{}\033[00m\n".format(s))
 def pr_yellow(s: str) -> None: print("\033[93m{}\033[00m\n".format(s))
 
 
-def garden_operations(operation_number: int):
+def garden_operations(operation_number: int) -> None:
     if operation_number == 0:
         value_error = int("abc")
         raise ValueError(value_error)
@@ -18,7 +18,7 @@ def garden_operations(operation_number: int):
         type_error = ("42" + 42)
         raise TypeError(type_error)
     elif operation_number == 4:
-        return 1
+        return
 
 
 def test_error_types() -> None:

@@ -26,7 +26,7 @@ class WaterError(GardenError):
 def test_garden_error() -> None:
     print("Testing catching all garden errors...")
     garden_errors = [
-                    PlantError("The tomato plan is wilting!"),
+                    PlantError("The tomato plant is wilting!"),
                     WaterError("Not enough water in the tank!")
                 ]
     for garden_error in garden_errors:
